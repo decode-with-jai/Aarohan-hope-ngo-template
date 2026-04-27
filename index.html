@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarohan Hope Foundation | NGO for Education, Health & Community Care</title>
+  <meta name="description" content="Aarohan Hope Foundation is a professional NGO website template with donation QR, membership CTA, services, gallery, testimonials, FAQ and contact form." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#0f766e;
+      --primary-dark:#115e59;
+      --secondary:#f59e0b;
+      --accent:#14b8a6;
+      --bg:#ffffff;
+      --soft:#f3faf8;
+      --soft-2:#fff8ec;
+      --text:#10201d;
+      --muted:#61736f;
+      --card:#ffffff;
+      --border:rgba(15,118,110,.14);
+      --shadow:0 22px 60px rgba(15, 118, 110, .13);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+      line-height:1.65;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+
+    .container{width:min(1180px,92%);margin:auto}
+    .section{padding:96px 0;position:relative}
+    .section-title{max-width:760px;margin:0 auto 54px;text-align:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 14px;border-radius:999px;
+      background:var(--soft);color:var(--primary);
+      font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;
+      margin-bottom:16px;
+    }
+    h1,h2,h3{line-height:1.1;color:var(--text)}
+    h1{font-size:clamp(42px,7vw,84px);font-weight:900;letter-spacing:-.055em}
+    h2{font-size:clamp(30px,4vw,52px);font-weight:900;letter-spacing:-.04em}
+    h3{font-size:22px;font-weight:850}
+    p{color:var(--muted);font-size:16px}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 24px;border-radius:999px;border:0;cursor:pointer;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:white;font-weight:800;box-shadow:0 16px 36px rgba(20,184,166,.24);
+      transition:.28s ease;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 22px 45px rgba(20,184,166,.35)}
+    .btn-outline{background:white;color:var(--primary);border:1px solid var(--border);box-shadow:none}
+    .btn-outline:hover{background:var(--soft);box-shadow:0 18px 30px rgba(15,118,110,.10)}
+
+    /* Navbar */
+    .navbar{
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:rgba(255,255,255,.78);backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(15,118,110,.08);
+    }
+    .nav-wrap{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.03em}
+    .logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;color:white;box-shadow:0 12px 26px rgba(15,118,110,.2)}
+    .nav-links{display:flex;align-items:center;gap:28px;font-weight:700;color:#2d403c;font-size:14px}
+    .nav-links a{position:relative;transition:.2s}
+    .nav-links a:hover{color:var(--primary)}
+    .hamburger{display:none;background:none;border:0;font-size:26px;color:var(--primary);cursor:pointer}
+
+    /* Hero */
+    .hero{padding:132px 0 82px;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:-160px -120px auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.24),transparent 64%);z-index:-1}
+    .hero:after{content:"";position:absolute;left:-150px;bottom:20px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.20),transparent 64%);z-index:-1}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:56px;align-items:center}
+    .hero h1 span{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent;animation:floatText 4s ease-in-out infinite}
+    @keyframes floatText{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .hero-text{font-size:19px;margin:25px 0 34px;max-width:650px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px}
+    .mini-badge{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;background:white;border:1px solid var(--border);box-shadow:0 12px 30px rgba(15,118,110,.07);font-weight:800;font-size:14px}
+    .mini-badge i{color:var(--secondary)}
+
+    .hero-media{position:relative}
+    .image-frame{position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:var(--soft);min-height:560px}
+    .auto-img{width:100%;height:100%;min-height:inherit;object-fit:cover;object-position:center;transition:.4s ease}
+    .image-frame:hover .auto-img{transform:scale(1.045)}
+    .floating-card{
+      position:absolute;left:-26px;bottom:32px;width:min(310px,78%);
+      background:rgba(255,255,255,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);
+      padding:22px;border-radius:24px;box-shadow:0 24px 55px rgba(16,32,29,.18);
+    }
+    .floating-card strong{font-size:34px;color:var(--primary);display:block;line-height:1}
+
+    /* Cards */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:0 14px 35px rgba(15,118,110,.06);transition:.28s ease;position:relative;overflow:hidden}
+    .card:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,184,166,.08),transparent);opacity:0;transition:.28s}
+    .card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+    .card:hover:before{opacity:1}
+    .icon{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,var(--soft),#fff);display:grid;place-items:center;color:var(--primary);font-size:24px;margin-bottom:20px;border:1px solid var(--border)}
+
+    /* About */
+    .about{background:linear-gradient(180deg,#fff,var(--soft))}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+    .about-img{border-radius:32px;overflow:hidden;box-shadow:var(--shadow);height:520px;background:var(--soft)}
+    .about-img img{width:100%;height:100%;object-fit:cover}
+    .check-list{margin-top:26px;display:grid;gap:15px}
+    .check-list li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:#304642;font-weight:650}
+    .check-list i{color:var(--primary);margin-top:5px}
+
+    /* Process */
+    .process{background:white}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+    .step{padding:28px;border-radius:24px;background:linear-gradient(180deg,var(--soft),white);border:1px solid var(--border);position:relative}
+    .step:before{counter-increment:step;content:"0" counter(step);font-size:44px;font-weight:900;color:rgba(15,118,110,.15);display:block;margin-bottom:20px}
+
+    /* Donate */
+    .donate{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;overflow:hidden}
+    .donate h2,.donate h3,.donate p{color:white}
+    .donate p{opacity:.86}
+    .donate-grid{display:grid;grid-template-columns:1fr .92fr;gap:42px;align-items:center}
+    .donate-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.23);backdrop-filter:blur(16px);border-radius:32px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.16)}
+    .qr-wrap{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;margin-top:22px}
+    .qr-code{width:190px;height:190px;border-radius:24px;background:white;padding:14px;box-shadow:0 16px 34px rgba(0,0,0,.18)}
+    .bank-list{display:grid;gap:10px;margin-top:20px}
+    .bank-list div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+    .bank-list span:first-child{opacity:.78}
+    .bank-list strong{text-align:right}
+
+    /* Member */
+    .member{background:var(--soft-2)}
+    .member-card{display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:center;background:white;border:1px solid rgba(245,158,11,.22);border-radius:34px;padding:42px;box-shadow:0 24px 60px rgba(245,158,11,.12)}
+    .member-points{display:grid;gap:16px;margin-top:22px}
+    .member-points div{display:flex;gap:12px;font-weight:700;color:#3e4d4a}.member-points i{color:var(--secondary);margin-top:5px}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-auto-rows:260px;gap:18px}
+    .gallery-item{border-radius:26px;overflow:hidden;position:relative;background:var(--soft);box-shadow:0 12px 30px rgba(15,118,110,.08)}
+    .gallery-item:first-child{grid-row:span 2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:.35s}
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-item:after{content:attr(data-title);position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-weight:900;color:var(--primary)}
+
+    /* Stats */
+    .stats{background:var(--soft)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .stat{text-align:center;background:white;border:1px solid var(--border);border-radius:26px;padding:34px 18px;box-shadow:0 12px 30px rgba(15,118,110,.06)}
+    .stat h3{font-size:44px;color:var(--primary);margin-bottom:8px}
+
+    /* Testimonials */
+    .testimonials{background:white}
+    .quote{font-size:42px;color:rgba(15,118,110,.18);margin-bottom:12px}
+    .reviewer{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:900}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;color:white}
+
+    /* FAQ */
+    .faq{background:linear-gradient(180deg,#fff,var(--soft))}
+    .faq-list{max-width:850px;margin:auto;display:grid;gap:14px}
+    .faq-item{background:white;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(15,118,110,.05)}
+    .faq-q{width:100%;background:none;border:0;text-align:left;padding:22px 24px;font-weight:900;font-size:17px;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}.faq-a p{padding:0 24px 22px}
+    .faq-item.active .faq-a{max-height:180px}.faq-item.active .faq-q i{transform:rotate(180deg)}.faq-q i{transition:.25s;color:var(--primary)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+    .contact-card,.form-card{background:white;border:1px solid var(--border);border-radius:30px;padding:34px;box-shadow:var(--shadow)}
+    .contact-row{display:flex;gap:14px;align-items:flex-start;margin-top:22px}.contact-row i{width:44px;height:44px;border-radius:15px;background:var(--soft);display:grid;place-items:center;color:var(--primary)}
+    form{display:grid;gap:16px}input,textarea,select{width:100%;padding:15px 16px;border:1px solid var(--border);border-radius:16px;font:inherit;outline:none;background:#fbfffe;color:var(--text)}
+    input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(20,184,166,.12)}textarea{min-height:140px;resize:vertical}
+
+    footer{background:#0b1f1b;color:white;padding:58px 0 26px}footer p,footer a{color:rgba(255,255,255,.72)}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr .8fr;gap:28px;margin-bottom:38px}.footer-links{display:grid;gap:11px}.socials{display:flex;gap:12px;margin-top:18px}.socials a{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.09);display:grid;place-items:center;transition:.25s}.socials a:hover{background:var(--primary);transform:translateY(-3px)}.copyright{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;text-align:center}
+
+    .reveal{opacity:0;transform:translateY(38px);transition:.8s ease}.reveal.show{opacity:1;transform:none}.slide-left{transform:translateX(-45px);opacity:0}.slide-right{transform:translateX(45px);opacity:0}.slide-left.show,.slide-right.show{transform:none;opacity:1}
+
+    @media(max-width:980px){
+      .hero-grid,.about-grid,.donate-grid,.member-card,.contact-grid{grid-template-columns:1fr}
+      .grid-3,.stats-grid{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:1fr 1fr}.gallery-item:first-child{grid-row:span 1}
+      .footer-grid{grid-template-columns:1fr 1fr}.hero{padding-top:118px}.image-frame{min-height:440px}
+    }
+    @media(max-width:760px){
+      .nav-links{position:fixed;top:76px;left:0;width:100%;background:white;flex-direction:column;align-items:flex-start;padding:22px 6%;gap:18px;border-bottom:1px solid var(--border);transform:translateY(-130%);transition:.35s;box-shadow:0 20px 40px rgba(15,118,110,.1)}
+      .nav-links.open{transform:translateY(0)}.hamburger{display:block}.nav-links .btn{width:100%}
+      .section{padding:72px 0}.grid-3,.stats-grid,.steps,.gallery-grid,.footer-grid{grid-template-columns:1fr}
+      .hero-actions{flex-direction:column}.btn{width:100%}.floating-card{left:14px;right:14px;width:auto}.qr-wrap{grid-template-columns:1fr}.qr-code{margin:auto}.member-card{padding:28px}.contact-card,.form-card{padding:26px}h1{letter-spacing:-.04em}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IMPORTANT IMAGE NOTE:
+    To use your local image, replace any image URL below with your file path like:
+    <img class="auto-img" src="images/your-photo.jpg" alt="NGO work">
+    The CSS uses object-fit: cover, so the image will automatically adjust inside the section without breaking layout.
+  -->
+
+  <nav class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo"><span class="logo-mark"><i class="fa-solid fa-hands-holding-child"></i></span>Aarohan Hope</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Work</a>
+        <a href="#donate">Donate</a>
+        <a href="#member">Become Member</a>
+        <a href="#contact">Contact</a>
+        <a href="#donate" class="btn">Donate Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero section" id="home">
+    <div class="container hero-grid">
+      <div class="reveal slide-left">
+        <span class="eyebrow"><i class="fa-solid fa-heart"></i> NGO for real community impact</span>
+        <h1>Small help can create a <span>big future.</span></h1>
+        <p class="hero-text">Aarohan Hope Foundation supports children, women, elderly people and underprivileged families through education, healthcare, food support, skill training and emergency relief programs.</p>
+        <div class="hero-actions">
+          <a href="#donate" class="btn"><i class="fa-solid fa-hand-holding-heart"></i> Donate Here</a>
+          <a href="#member" class="btn btn-outline"><i class="fa-solid fa-user-plus"></i> Become a Member</a>
+        </div>
+        <div class="hero-badges">
+          <div class="mini-badge"><i class="fa-solid fa-shield-heart"></i> Transparent Work</div>
+          <div class="mini-badge"><i class="fa-solid fa-people-group"></i> Volunteer Driven</div>
+          <div class="mini-badge"><i class="fa-solid fa-seedling"></i> Sustainable Change</div>
+        </div>
+      </div>
+      <div class="hero-media reveal slide-right">
+        <div class="image-frame">
+          <img class="auto-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85" alt="NGO volunteers helping children">
+        </div>
+        <div class="floating-card">
+          <strong>12,500+</strong>
+          <p>lives touched through education, health camps, food drives and community support.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="about section" id="about">
+    <div class="container about-grid">
+      <div class="about-img reveal slide-left">
+        <img class="auto-img" src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1000&q=85" alt="Community support by NGO team">
+      </div>
+      <div class="reveal slide-right">
+        <span class="eyebrow"><i class="fa-solid fa-circle-info"></i> About our foundation</span>
+        <h2>We believe help should be practical, respectful and long-term.</h2>
+        <p style="margin-top:20px">Aarohan Hope Foundation is built on a simple idea: every person deserves dignity, safety and opportunity. Our work focuses on ground-level support where families need education guidance, basic healthcare, nutrition, skill development and social awareness.</p>
+        <ul class="check-list">
+          <li><i class="fa-solid fa-check-circle"></i> Education support for children through learning kits, mentoring and digital awareness.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Health and hygiene camps for low-income communities.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Food, clothes and emergency relief drives during urgent situations.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Women empowerment and youth skill-building programs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="fa-solid fa-hands-helping"></i> Our work areas</span>
+        <h2>Focused programs designed for real-life community needs.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-book-open-reader"></i></div><h3>Child Education</h3><p>We provide study material, mentorship, school support and learning motivation for children who need extra care.</p></div>
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-kit-medical"></i></div><h3>Health Camps</h3><p>Regular health checkups, hygiene awareness and basic medical support for underserved communities.</p></div>
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-bowl-food"></i></div><h3>Food Support</h3><p>Nutritious food distribution for families, children, elderly people and emergency-affected communities.</p></div>
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-person-dress"></i></div><h3>Women Empowerment</h3><p>Awareness sessions, confidence-building programs and skill training for women’s independence.</p></div>
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Digital Literacy</h3><p>Basic computer, mobile safety and online awareness sessions for youth and families.</p></div>
+        <div class="card reveal"><div class="icon"><i class="fa-solid fa-truck-droplet"></i></div><h3>Relief Drives</h3><p>Quick support during floods, winter, heatwaves and local emergencies through essential supplies.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process section" id="process">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="fa-solid fa-route"></i> How it works</span>
+        <h2>A simple, transparent process from support to impact.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Identify Needs</h3><p>Our team connects with communities and verifies the most urgent local needs.</p></div>
+        <div class="step reveal"><h3>Plan Resources</h3><p>We prepare donation use, volunteer support and program material with clear priority.</p></div>
+        <div class="step reveal"><h3>Ground Action</h3><p>Volunteers conduct drives, sessions, camps and direct support activities.</p></div>
+        <div class="step reveal"><h3>Share Impact</h3><p>We record outcomes and update donors and members with meaningful progress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="donate section" id="donate">
+    <div class="container donate-grid">
+      <div class="reveal slide-left">
+        <span class="eyebrow" style="background:rgba(255,255,255,.14);color:white"><i class="fa-solid fa-indian-rupee-sign"></i> Donate here</span>
+        <h2>Your donation becomes food, books, medicine and hope.</h2>
+        <p style="margin-top:20px">Even a small contribution can help a child continue studies, support an elderly person with essentials or provide emergency relief to a family.</p>
+        <div class="hero-actions" style="margin-top:30px">
+          <a class="btn" style="background:white;color:var(--primary)" href="upi://pay?pa=yourupi@bank&pn=Aarohan%20Hope%20Foundation&cu=INR"><i class="fa-solid fa-qrcode"></i> Pay via UPI</a>
+          <a class="btn btn-outline" style="background:transparent;color:white;border-color:rgba(255,255,255,.35)" href="#contact">Request Receipt</a>
+        </div>
+      </div>
+      <div class="donate-box reveal slide-right">
+        <h3>Scan QR to Donate</h3>
+        <p>Replace this QR image with your real NGO UPI QR. The layout will adjust automatically.</p>
+        <div class="qr-wrap">
+          <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=yourupi@bank%26pn=Aarohan%20Hope%20Foundation%26cu=INR" alt="Donation QR Code">
+          <div>
+            <div class="bank-list">
+              <div><span>UPI ID</span><strong>yourupi@bank</strong></div>
+              <div><span>Account Name</span><strong>Aarohan Hope Foundation</strong></div>
+              <div><span>Purpose</span><strong>Donation / Social Work</strong></div>
+            </div>
+            <p style="font-size:13px;margin-top:14px">Note: Add your official UPI ID, bank details and real QR before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="member section" id="member">
+    <div class="container">
+      <div class="member-card reveal">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-id-card"></i> Become a member</span>
+          <h2>Join our NGO family and become part of meaningful change.</h2>
+          <p style="margin-top:18px">Members help us plan campaigns, volunteer during drives, raise awareness and build stronger support networks for communities.</p>
+          <div class="member-points">
+            <div><i class="fa-solid fa-star"></i> Volunteer in education, health, food and awareness programs.</div>
+            <div><i class="fa-solid fa-star"></i> Get updates about upcoming campaigns and events.</div>
+            <div><i class="fa-solid fa-star"></i> Help your city become more compassionate and active.</div>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <div class="icon" style="margin:0 auto 20px;width:90px;height:90px;font-size:38px;background:var(--soft-2);color:var(--secondary)"><i class="fa-solid fa-people-roof"></i></div>
+          <h3>Membership Form</h3>
+          <p style="margin:12px 0 22px">Add your Google Form link in this button and collect member details easily.</p>
+          <a class="btn" target="_blank" href="https://forms.gle/your-google-form-link"><i class="fa-solid fa-pen-to-square"></i> Fill Member Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="fa-solid fa-images"></i> Impact gallery</span>
+        <h2>Moments from our community work and support activities.</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-title="Education Support"><img class="auto-img" src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?auto=format&fit=crop&w=900&q=85" alt="NGO education support"></div>
+        <div class="gallery-item reveal" data-title="Food Distribution"><img class="auto-img" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85" alt="Food donation drive"></div>
+        <div class="gallery-item reveal" data-title="Health Awareness"><img class="auto-img" src="https://images.unsplash.com/photo-1576765608866-5b51046452be?auto=format&fit=crop&w=900&q=85" alt="Health camp support"></div>
+        <div class="gallery-item reveal" data-title="Women Empowerment"><img class="auto-img" src="https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=900&q=85" alt="Women empowerment NGO"></div>
+        <div class="gallery-item reveal" data-title="Volunteer Team"><img class="auto-img" src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=85" alt="NGO volunteer team"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal"><h3><span class="counter" data-target="12500">0</span>+</h3><p>Lives Supported</p></div>
+        <div class="stat reveal"><h3><span class="counter" data-target="180">0</span>+</h3><p>Community Drives</p></div>
+        <div class="stat reveal"><h3><span class="counter" data-target="950">0</span>+</h3><p>Active Volunteers</p></div>
+        <div class="stat reveal"><h3><span class="counter" data-target="42">0</span>+</h3><p>Partner Locations</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials section" id="reviews">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="fa-solid fa-comment-heart"></i> Testimonials</span>
+        <h2>What supporters and volunteers say about us.</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal"><div class="quote"><i class="fa-solid fa-quote-left"></i></div><p>The team works with sincerity and proper planning. Their education support helped many children in our area continue learning.</p><div class="reviewer"><div class="avatar">R</div>Rahul Sharma</div></div>
+        <div class="card reveal"><div class="quote"><i class="fa-solid fa-quote-left"></i></div><p>I joined as a volunteer and felt proud to be part of a team that respects people and works directly on the ground.</p><div class="reviewer"><div class="avatar">N</div>Neha Verma</div></div>
+        <div class="card reveal"><div class="quote"><i class="fa-solid fa-quote-left"></i></div><p>The donation process is simple and the impact updates are clear. It feels trustworthy and professionally managed.</p><div class="reviewer"><div class="avatar">A</div>Amit Kumar</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq section" id="faq">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+        <h2>Common questions about donation, membership and volunteering.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item active"><button class="faq-q">How can I donate to the NGO? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>You can scan the QR code, use the UPI button or contact our team for bank transfer details and donation receipt support.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Can I become a member online? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. Click the “Fill Member Form” button and replace the demo link with your official Google Form link.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Where does my donation go? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Your support is used for education kits, food drives, healthcare activities, women empowerment programs and emergency relief work.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Can companies partner with the NGO? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Yes. Companies, local businesses, schools and institutions can partner with us for CSR-style support, awareness campaigns and donation drives.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-card reveal slide-left">
+        <span class="eyebrow"><i class="fa-solid fa-paper-plane"></i> Contact us</span>
+        <h2>Let’s work together for a kinder tomorrow.</h2>
+        <p style="margin-top:18px">For donation receipts, volunteer programs, membership, partnership or campaign support, contact our team.</p>
+        <div class="contact-row"><i class="fa-solid fa-location-dot"></i><div><h3>Office</h3><p>Modinagar, Ghaziabad, Uttar Pradesh, India</p></div></div>
+        <div class="contact-row"><i class="fa-solid fa-phone"></i><div><h3>Phone</h3><p>+91 98765 43210</p></div></div>
+        <div class="contact-row"><i class="fa-solid fa-envelope"></i><div><h3>Email</h3><p>hello@aarohanhope.org</p></div></div>
+      </div>
+      <div class="form-card reveal slide-right">
+        <form id="contactForm">
+          <input type="text" name="name" placeholder="Your full name" required>
+          <input type="email" name="email" placeholder="Your email address" required>
+          <select name="interest" required>
+            <option value="">I want to...</option>
+            <option>Donate</option>
+            <option>Become a Member</option>
+            <option>Volunteer</option>
+            <option>Partner with NGO</option>
+          </select>
+          <textarea name="message" placeholder="Write your message" required></textarea>
+          <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          <p id="formMsg" style="display:none;color:var(--primary);font-weight:800">Thank you! Your message has been prepared successfully.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="logo" style="color:white"><span class="logo-mark"><i class="fa-solid fa-hands-holding-child"></i></span>Aarohan Hope</a>
+          <p style="margin-top:18px">A professional NGO working for education, health, food support, women empowerment and community care.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div><h3 style="color:white;margin-bottom:14px">Quick Links</h3><div class="footer-links"><a href="#about">About</a><a href="#services">Our Work</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></div></div>
+        <div><h3 style="color:white;margin-bottom:14px">Support</h3><div class="footer-links"><a href="#donate">Donate</a><a href="#member">Become Member</a><a href="#contact">Volunteer</a><a href="#contact">Partner</a></div></div>
+        <div><h3 style="color:white;margin-bottom:14px">Legal</h3><div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Donation Policy</a><a href="#">Annual Report</a></div></div>
+      </div>
+      <div class="copyright"><p>© <span id="year"></span> Aarohan Hope Foundation. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('show'); }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal, .slide-left, .slide-right').forEach(el => revealObserver.observe(el));
+
+    const counters = document.querySelectorAll('.counter');
+    let counted = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      if(entries[0].isIntersecting && !counted){
+        counted = true;
+        counters.forEach(counter => {
+          const target = +counter.dataset.target;
+          let current = 0;
+          const increment = Math.ceil(target / 90);
+          const update = () => {
+            current += increment;
+            if(current >= target){ counter.textContent = target.toLocaleString('en-IN'); }
+            else { counter.textContent = current.toLocaleString('en-IN'); requestAnimationFrame(update); }
+          };
+          update();
+        });
+      }
+    }, { threshold: 0.4 });
+    counterObserver.observe(document.querySelector('#stats'));
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        document.querySelectorAll('.faq-item').forEach(i => { if(i !== item) i.classList.remove('active'); });
+        item.classList.toggle('active');
+      });
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('formMsg').style.display = 'block';
+      this.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
